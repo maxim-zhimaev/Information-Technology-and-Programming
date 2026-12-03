@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель мониторинга РЭС | CSS</title>
+    <!-- Внешний способ подключения CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1 class="page-header__title" id="main-title">Панель мониторинга РЭС</h1>
+        <nav class="main-nav">
+            <a class="main-nav__link" href="#telemetry">Телеметрия</a>
+            <a class="main-nav__link" href="#devices">Устройства</a>
+            <a class="main-nav__link" href="#logs">Журнал событий</a>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <section id="telemetry" class="telemetry">
+            <h2 class="section-title">Показатели телеметрии</h2>
+
+            <article class="card">
+                <h3 class="card__title">Температура</h3>
+                <p class="card__value">42°C</p>
+                <p class="card__note">Норма: до 50°C</p>
+            </article>
+
+            <article class="card card--warning">
+                <h3 class="card__title">Напряжение</h3>
+                <p class="card__value">220 В</p>
+                <p class="card__note">Стабильно</p>
+            </article>
+        </section>
+
+        <aside id="logs" class="event-log">
+            <h2 class="section-title">Журнал событий</h2>
+            <ul class="event-log__list">
+                <li class="event-log__item">12:34 Устройство А-101 подключено</li>
+                <li class="event-log__item event-log__item--alert">12:36 Температура превысила 40°C</li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer class="page-footer">
+        <p class="page-footer__text">&copy; 2026 Лабораторная работа №3.</p>
+    </footer>
+
+    <!-- Внутренний способ подключения CSS (демонстрация) -->
+    <style>
+        .demo-internal {
+            color: rgb(0, 128, 0);
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+
+    <!-- Встроенный способ подключения CSS (демонстрация) -->
+    <p class="demo-internal" style="text-decoration: underline;">
+        Этот абзац стилизован внутренним и встроенным CSS.
+    </p>
+</body>
+</html>
