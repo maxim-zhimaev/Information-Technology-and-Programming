@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель мониторинга РЭС</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Каркас: боковая панель + рабочая область -->
+    <div class="dashboard">
+        <aside class="dashboard__sidebar">
+            <h2 class="dashboard__logo">РЭС-Монитор</h2>
+            <nav class="nav">
+                <a class="nav__link nav__link--active" href="#">Обзор</a>
+                <a class="nav__link" href="#">Датчики</a>
+                <a class="nav__link" href="#">Журнал</a>
+                <a class="nav__link" href="#">Настройки</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard__main">
+            <!-- Строка заголовка -->
+            <header class="topbar">
+                <h1 class="topbar__title">Панель мониторинга РЭС</h1>
+                <div class="topbar__status">
+                    <span class="status status--ok">Связь установлена</span>
+                    <time class="topbar__time" datetime="2026-11-22T10:15">10:15:22</time>
+                </div>
+            </header>
+
+            <!-- Карточки датчиков -->
+            <section class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Температура</h3>
+                    <p class="sensor-card__value">42,8 °C</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Давление</h3>
+                    <p class="sensor-card__value">101,3 кПа</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card sensor-card--warning">
+                    <h3 class="sensor-card__name">Напряжение питания</h3>
+                    <p class="sensor-card__value">19,4 В</p>
+                    <span class="status status--warning">Внимание</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Частота сигнала</h3>
+                    <p class="sensor-card__value">1,25 ГГц</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+            </section>
+
+            <!-- Журнал событий -->
+            <section class="event-log">
+                <h2 class="event-log__title">Журнал событий</h2>
+                <ul class="event-log__list">
+                    <li class="event-log__item">10:14:58 — опрос датчиков завершён</li>
+                    <li class="event-log__item event-log__item--warning">10:15:06 — напряжение ниже порога</li>
+                    <li class="event-log__item">10:15:12 — канал связи стабилен</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* Блочная модель: единый расчёт размеров */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+}
+
+/* Каркас: flex-контейнер страницы */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Боковая панель: фиксированная ширина */
+.dashboard__sidebar {
+    flex: 0 0 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 16px;
+    background-color: #2c3e50;
+}
+
+.dashboard__logo {
+    margin: 0;
+    font-size: 18px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav__link {
+    display: block;
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.nav__link--active {
+    border-left-color: #1abc9c;
+    background-color: rgb(52, 73, 94);
+}
+
+/* Рабочая область: занимает оставшееся место */
+.dashboard__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Строка заголовка */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+.topbar__title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.topbar__status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar__time {
+    font-family: Consolas, monospace;
+    color: #7f8c8d;
+}
+
+/* Карточки датчиков: перенос строк */
+.sensor-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sensor-card {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #d5dbdb;
+    border-top: 4px solid #1abc9c;
+    background-color: #ffffff;
+}
+
+.sensor-card--warning {
+    border-top-color: orange;
+}
+
+.sensor-card__name {
+    margin: 0;
+    font-size: 14px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sensor-card__value {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Статусы */
+.status {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+.status--ok {
+    color: #ffffff;
+    background-color: #27ae60;
+}
+
+.status--warning {
+    color: #2c3e50;
+    background-color: orange;
+}
+
+/* Журнал событий */
+.event-log {
+    flex: 1;
+    padding: 16px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+.event-log__title {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.event-log__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.event-log__item {
+    padding: 8px 12px;
+    border-left: 3px solid #bdc3c7;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.event-log__item--warning {
+    border-left-color: red;
+    background-color: rgba(231, 76, 60, 0.08);
+}
