@@ -99,8 +99,8 @@
 
 Проект размещён в сети и доступен по ссылкам:
 
-* Основная страница (панель умного здания): https://site.doncelab.keenetic.pro/Information-Technology-and-Programming/LR_4/panel/index.html
-* Корневая страница работы: https://site.doncelab.keenetic.pro/Information-Technology-and-Programming/LR_4/index.html
+* Основная страница (панель умного здания): https://site.doncelab.keenetic.pro/Information-Technology-and-Programming/LR_4/index.html
+* Корневая страница работы: https://site.doncelab.keenetic.pro/Information-Technology-and-Programming/LR_4/panel/index.html
 
 ## Ответы на контрольные вопросы
 
