@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Панель оператора РЭС — CSS Grid</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dash">
+        <header class="dash__header">
+            <h1 class="dash__title">Панель оператора РЭС</h1>
+        </header>
+
+        <aside class="dash__sidebar">
+            <nav class="dash-nav">
+                <a class="dash-nav__link" href="#sensors">Датчики</a>
+                <a class="dash-nav__link" href="#telemetry">Телеметрия</a>
+                <a class="dash-nav__link" href="#log">Журнал</a>
+            </nav>
+        </aside>
+
+        <main class="dash__content">
+            <section class="sensor-grid" id="sensors">
+                <article class="sensor-card sensor-card--ok">
+                    <h2 class="sensor-card__name">T-01</h2>
+                    <p class="sensor-card__value">+21.4 °C</p>
+                </article>
+                <article class="sensor-card sensor-card--ok">
+                    <h2 class="sensor-card__name">T-02</h2>
+                    <p class="sensor-card__value">+23.0 °C</p>
+                </article>
+                <article class="sensor-card sensor-card--alarm">
+                    <h2 class="sensor-card__name">T-03</h2>
+                    <p class="sensor-card__value">+68.7 °C</p>
+                </article>
+                <article class="sensor-card sensor-card--ok">
+                    <h2 class="sensor-card__name">T-04</h2>
+                    <p class="sensor-card__value">+22.1 °C</p>
+                </article>
+            </section>
+        </main>
+
+        <section class="dash__telemetry">
+            <h2 class="dash__subtitle">Телеметрия</h2>
+            <div class="telemetry-bar" id="telemetry"></div>
+        </section>
+
+        <footer class="dash__footer">Сеанс: 22.11.2026, оператор Иванов И. И.</footer>
+    </div>
+</body>
+</html>

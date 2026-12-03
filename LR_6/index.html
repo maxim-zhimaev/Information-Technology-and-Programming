@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель умного здания — CSS Grid</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Каркас страницы на CSS Grid: 10 именованных областей -->
+    <div class="dashboard">
+        <!-- Область: header -->
+        <header class="topbar" id="overview">
+            <h1 class="topbar__title">Панель умного здания</h1>
+            <div class="topbar__status">
+                <span class="status status--ok">Связь установлена</span>
+                <time class="topbar__time" datetime="2026-12-03T10:15">10:15:22</time>
+            </div>
+        </header>
+
+        <!-- Область: sidebar -->
+        <aside class="dashboard__sidebar">
+            <h2 class="dashboard__logo">Умное здание</h2>
+            <nav class="nav">
+                <a class="nav__link nav__link--active" href="#overview">Общие показатели</a>
+                <a class="nav__link" href="#floor-1">1 этаж</a>
+                <a class="nav__link" href="#floor-2">2 этаж</a>
+                <a class="nav__link" href="#floor-3">3 этаж</a>
+                <a class="nav__link" href="#telemetry">Телеметрия</a>
+                <a class="nav__link" href="#logs">Журнал событий</a>
+            </nav>
+        </aside>
+
+        <!-- Область: summary (плотная упаковка grid-auto-flow: dense + span) -->
+        <section class="summary-grid">
+            <div class="summary-widget summary-widget--wide">
+                <p class="summary-widget__line">Объект: корпус «А», 3 этажа. Активны контуры климата, освещения и видеонаблюдения.</p>
+                <p class="summary-widget__line">Режим работы: автоматический. Обновление телеметрии каждые 30 секунд.</p>
+            </div>
+            <div class="summary-widget summary-widget--badge">
+                Рабочих элементов: 26 / 28
+            </div>
+            <div class="summary-widget summary-widget--mini">
+                <span class="summary-widget__label">Энергопотребление</span>
+                <strong class="summary-widget__val">14,8 кВт</strong>
+            </div>
+            <div class="summary-widget summary-widget--mini">
+                <span class="summary-widget__label">Охрана периметра</span>
+                <strong class="summary-widget__val">Активна</strong>
+            </div>
+        </section>
+
+        <!-- Область: power (общие показатели) -->
+        <section class="floor-section floor-section--power">
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Напряжение фаза 1</h3>
+                    <p class="sensor-card__value">230 В</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Напряжение фаза 2</h3>
+                    <p class="sensor-card__value">223 В</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Напряжение фаза 3</h3>
+                    <p class="sensor-card__value">231 В</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Температура отопления</h3>
+                    <p class="sensor-card__value">65 °C</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Область: floor1 -->
+        <section class="floor-section floor-section--1" id="floor-1">
+            <h2 class="floor-section__title">1 этаж</h2>
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Температура</h3>
+                    <p class="sensor-card__value">26 °C</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Давление</h3>
+                    <p class="sensor-card__value">101,3 кПа</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card sensor-card--warning">
+                    <h3 class="sensor-card__name">Влажность</h3>
+                    <p class="sensor-card__value">37 %</p>
+                    <span class="status status--warning">Низкая</span>
+                </article>
+                <article class="sensor-card sensor-card--critical">
+                    <h3 class="sensor-card__name">Освещение</h3>
+                    <p class="sensor-card__value">Включено</p>
+                    <span class="status status--critical">Не работает</span>
+                </article>
+            </div>
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 1</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 2</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card sensor-card--warning">
+                    <h3 class="sensor-card__name">Камера 3</h3>
+                    <p class="sensor-card__value">20 к/с</p>
+                    <span class="status status--warning">Внимание</span>
+                </article>
+                <article class="sensor-card sensor-card--critical">
+                    <h3 class="sensor-card__name">Камера 4</h3>
+                    <p class="sensor-card__value">0 к/с</p>
+                    <span class="status status--critical">Нет сигнала</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Область: floor2 -->
+        <section class="floor-section floor-section--2" id="floor-2">
+            <h2 class="floor-section__title">2 этаж</h2>
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Температура</h3>
+                    <p class="sensor-card__value">23 °C</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Давление</h3>
+                    <p class="sensor-card__value">101,1 кПа</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Влажность</h3>
+                    <p class="sensor-card__value">48 %</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Освещение</h3>
+                    <p class="sensor-card__value">Включено</p>
+                    <span class="status status--ok">Работает</span>
+                </article>
+            </div>
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 1</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 2</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 3</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 4</h3>
+                    <p class="sensor-card__value">58 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Область: floor3 -->
+        <section class="floor-section floor-section--3" id="floor-3">
+            <h2 class="floor-section__title">3 этаж</h2>
+            <div class="sensor-grid">
+                <article class="sensor-card sensor-card--warning">
+                    <h3 class="sensor-card__name">Температура</h3>
+                    <p class="sensor-card__value">29 °C</p>
+                    <span class="status status--warning">Высокая</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Давление</h3>
+                    <p class="sensor-card__value">100,8 кПа</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Влажность</h3>
+                    <p class="sensor-card__value">44 %</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Освещение</h3>
+                    <p class="sensor-card__value">Выключено</p>
+                    <span class="status status--ok">Работает</span>
+                </article>
+            </div>
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 1</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card sensor-card--warning">
+                    <h3 class="sensor-card__name">Камера 2</h3>
+                    <p class="sensor-card__value">25 к/с</p>
+                    <span class="status status--warning">Внимание</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 3</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+                <article class="sensor-card">
+                    <h3 class="sensor-card__name">Камера 4</h3>
+                    <p class="sensor-card__value">60 к/с</p>
+                    <span class="status status--ok">Норма</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Область: telemetry (именованные линии + fit-content + minmax(min-content, max-content)) -->
+        <aside class="telemetry-panel" id="telemetry">
+            <h2 class="telemetry-panel__title">Сводная телеметрия</h2>
+            <div class="telemetry-bar">
+                <span class="telemetry-bar__label">Контроллер</span>
+                <span class="telemetry-bar__value">Wiren Board 7</span>
+                <span class="telemetry-bar__label">Заряд АКБ</span>
+                <span class="telemetry-bar__value">98 %</span>
+                <span class="telemetry-bar__label">Вентиляция</span>
+                <span class="telemetry-bar__value">Авто (45 %)</span>
+                <span class="telemetry-bar__label">Пожарный контур</span>
+                <span class="telemetry-bar__value">Норма</span>
+                <span class="telemetry-bar__label">Серверная (3 эт.)</span>
+                <span class="telemetry-bar__value telemetry-bar__value--warn">29 °C</span>
+            </div>
+        </aside>
+
+        <!-- Область: logs -->
+        <section class="event-log" id="logs">
+            <h2 class="event-log__title">Журнал событий</h2>
+            <ul class="event-log__list">
+                <li class="event-log__item">10:14:58 — опрос датчиков всех этажей завершён</li>
+                <li class="event-log__item event-log__item--warning">10:15:04 — 1 этаж: неисправность линии освещения</li>
+                <li class="event-log__item event-log__item--warning">10:15:06 — 1 этаж: нет сигнала с Камеры 4</li>
+                <li class="event-log__item event-log__item--warning">10:15:10 — 3 этаж: повышенная температура (29 °C)</li>
+                <li class="event-log__item">10:15:12 — канал связи стабилен</li>
+            </ul>
+        </section>
+
+        <!-- Область: footer -->
+        <footer class="dashboard__footer">
+            Панель умного здания · Корпус «А» · Сеанс: 03.12.2026
+        </footer>
+    </div>
+</body>
+</html>
